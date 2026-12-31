@@ -1,0 +1,1755 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LAS CHUPONAS PRO MAX PLAN HUB — laschuponas.pro + planhub</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fraunces (Warm, Expressive & Close) & Plus Jakarta Sans (Friendly Modern) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --purple-power: #6A2C8A;
+      --purple-copper: #8A4A6B;
+      --sapphic-pink: #E6528A;
+      --sapphic-rose: #FF94B2;
+      --sapphic-sunset: #FF7A45;
+      --noir: #2B2633;
+      --ivory: #FFF8FA;
+      --gold: #E2B94F;
+      --gold-light: #FCEBA6;
+      /* Backwards compatible aliases */
+      --crimson: #8A4A6B;
+      --rose-deep: #E6528A;
+      --palo-rosa: #FF94B2;
+      --blush: #FFF0F5;
+      --cream: #FFF8FA;
+      --burgundy: #3A2C47;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--ivory);
+      background-image:
+        radial-gradient(circle at 8% 12%, rgba(106, 44, 138, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 92% 18%, rgba(230, 82, 138, 0.15) 0%, transparent 38%),
+        radial-gradient(circle at 50% 90%, rgba(138, 74, 107, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 15% 80%, rgba(226, 185, 79, 0.14) 0%, transparent 35%);
+      color: var(--noir);
+    }
+    .font-serif-glam {
+      font-family: 'Fraunces', serif;
+    }
+    .card-glam {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1.5px solid rgba(125, 59, 94, 0.35);
+      box-shadow: 0 12px 32px -12px rgba(91, 22, 120, 0.20), 0 4px 14px -4px rgba(230, 82, 138, 0.14);
+      backdrop-filter: blur(10px);
+    }
+    .btn-crimson {
+      background: linear-gradient(135deg, #5B1678 0%, #7D3B5E 55%, #E6528A 100%);
+      color: #FFF8FA;
+      border: 1px solid rgba(252, 235, 166, 0.65);
+      box-shadow: 0 6px 18px rgba(91, 22, 120, 0.35);
+      transition: all 0.2s ease;
+    }
+    .btn-crimson:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 22px rgba(230, 82, 138, 0.42);
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #F4D26A 0%, #D9A72E 100%);
+      color: #121016;
+      border: 1px solid #FFF7D6;
+      box-shadow: 0 4px 14px rgba(217, 167, 46, 0.38);
+      transition: all 0.2s ease;
+    }
+    .btn-gold:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(217, 167, 46, 0.50);
+    }
+    .tab-active {
+      background: linear-gradient(135deg, #5B1678 0%, #E6528A 100%);
+      color: #FFF8FA;
+      border-color: #FCEBA6;
+      box-shadow: 0 4px 16px rgba(230, 82, 138, 0.35);
+    }
+    .sapphic-stripe {
+      height: 4px;
+      background: linear-gradient(90deg, #D52D00, #FF9A56, #FFFFFF, #D162A4, #A30262, #5B1678);
+    }
+    .gold-divider {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #5B1678, #E6528A, #E2B94F, transparent);
+    }
+    .excel-table th {
+      background: linear-gradient(180deg, #1E1028 0%, #5B1678 100%);
+      color: #FFF8FA;
+      border: 1px solid rgba(252, 235, 166, 0.35);
+    }
+    .excel-table td {
+      border: 1px solid rgba(125, 59, 94, 0.25);
+    }
+    .excel-table tbody tr:hover {
+      background-color: #FFF0F5;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen pb-24">
+
+  <!-- TOP BRAND HEADER -->
+  <header class="sticky top-0 z-40 border-b-2 border-[#E2B94F]/70 bg-[#2B2633]/95 text-[#FFF8FA] backdrop-blur-md shadow-2xl">
+    <div class="sapphic-stripe"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#D4AF37] via-[#F3E5AB] to-[#B51F4B] flex items-center justify-center shadow-lg border border-white/40 text-xl">
+          👑
+        </div>
+        <div>
+          <h1 class="font-serif-glam text-lg sm:text-2xl font-extrabold tracking-wide leading-tight bg-gradient-to-r from-[#FFF9F5] via-[#F3E5AB] to-[#F7C7D4] bg-clip-text text-transparent">
+            LAS CHUPONAS PRO MAX PLAN HUB
+          </h1>
+          <div class="flex items-center gap-2 text-[11px] sm:text-xs text-[#F3E5AB]/90">
+            <span class="px-2 py-0.5 rounded-full bg-white/10 border border-[#D4AF37]/40 font-mono">laschuponas.pro + planhub</span>
+            <span id="syncStatusBadge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse"></span> Guardado local
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="activeUserBtn" onclick="openUserModal()" class="px-3 py-2 rounded-xl text-xs font-bold bg-white/15 hover:bg-white/25 border border-[#E2B94F]/50 text-[#FCEBA6] transition flex items-center gap-1.5">
+          👤 Identificarme
+        </button>
+        <button onclick="openNewPlanModal()" class="btn-gold px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5">
+          <span>＋</span> Nuevo Plan
+        </button>
+        <button onclick="resetDemoData()" title="Restaurar ejemplos" class="px-3 py-2 rounded-xl text-xs bg-white/10 hover:bg-white/20 border border-white/20 transition">
+          ↺
+        </button>
+      </div>
+    </div>
+
+    <!-- NAVIGATION TABS -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pb-3 flex items-center gap-2 overflow-x-auto no-scrollbar">
+      <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-tab tab-active whitespace-nowrap px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold border border-[#D4AF37]/40 transition">
+        ✨ Portada & Mood
+      </button>
+      <button onclick="switchTab('profiles')" data-tab="profiles" class="nav-tab whitespace-nowrap px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold border border-white/20 bg-white/10 hover:bg-white/20 transition">
+        💋 Las 4 (DAY · GINNITA24 · LALA · KK)
+      </button>
+      <button onclick="switchTab('excel')" data-tab="excel" class="nav-tab whitespace-nowrap px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold border border-white/20 bg-white/10 hover:bg-white/20 transition">
+        📊 Tabla Maestra Excel
+      </button>
+      <button onclick="switchTab('calendar')" data-tab="calendar" class="nav-tab whitespace-nowrap px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold border border-white/20 bg-white/10 hover:bg-white/20 transition">
+        📅 Calendario de Coincidencias
+      </button>
+      <button onclick="switchTab('explorer')" data-tab="explorer" class="nav-tab whitespace-nowrap px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold border border-white/20 bg-white/10 hover:bg-white/20 transition">
+        🛍️ Explorador Cali & Viajes
+      </button>
+      <button onclick="switchTab('reminders')" data-tab="reminders" class="nav-tab whitespace-nowrap px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold border border-white/20 bg-white/10 hover:bg-white/20 transition">
+        💌 Recordatorios & Votos
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 space-y-6">
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-2xl bg-[#4A071C] text-[#FFF9F5] border-2 border-[#D4AF37] shadow-2xl text-sm font-medium flex items-center gap-2"></div>
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: DASHBOARD & MOOD RECOMMENDER                       -->
+    <!-- ========================================================= -->
+    <section id="tab-dashboard" class="tab-panel space-y-6">
+      <!-- GROUP PHOTO IDENTITY BANNER (Above "Hora de coordinar") -->
+      <div class="relative overflow-hidden rounded-3xl border-2 border-[#E2B94F] shadow-2xl bg-[#2B2633] text-white min-h-[300px] sm:min-h-[400px] lg:min-h-[460px] flex items-end">
+        <img id="heroGroupPhoto" alt="Foto oficial de las 4" class="absolute inset-0 w-full h-full object-cover object-center opacity-80 grayscale contrast-110 transition-all duration-500 hidden" />
+        <div id="heroPhotoPlaceholder" class="absolute inset-0 bg-gradient-to-br from-[#3A2C47] via-[#6A2C8A] to-[#9E5278] opacity-95 flex items-center justify-center">
+          <div class="text-center px-6 opacity-90">
+            <div class="text-4xl sm:text-5xl mb-2">📷🎮💜🎧</div>
+            <p class="font-serif-glam text-lg sm:text-xl text-[#FCEBA6]">DAY · GINNITA24 · LALA · KK</p>
+            <p class="text-xs text-white/80 mt-1">Portada oficial — nuestra foto de grupo</p>
+          </div>
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#2B2633]/90 via-[#2B2633]/25 to-transparent"></div>
+        <div class="relative z-10 w-full p-5 sm:p-6 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
+          <div>
+            <p class="font-serif-glam text-xl sm:text-2xl font-bold text-white drop-shadow">Nosotras somos el parche, el corrinche... y si no hacemos el plan, ¿cómo vamos a salir?</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <label class="cursor-pointer px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-white/15 hover:bg-white/25 border border-white/30 text-white inline-flex items-center gap-1">
+              <span>📷</span> Cambiar foto
+              <input type="file" accept="image/*" onchange="uploadGroupPhoto(event)" class="hidden" />
+            </label>
+            <button onclick="togglePhotoFilter()" class="px-2 py-1 rounded-lg text-[10px] font-semibold bg-white/10 hover:bg-white/20 border border-white/20 transition">
+              B&N / Color
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- HERO BANNER -->
+      <div class="relative overflow-hidden rounded-3xl border-2 border-[#E2B94F] shadow-2xl bg-gradient-to-br from-[#3A2C47] via-[#6A2C8A] to-[#8A4A6B] text-[#FFF8FA] p-6 sm:p-8">
+        </div>
+      </div>
+
+      <!-- HERO BANNER -->
+      <div class="relative overflow-hidden rounded-3xl border-2 border-[#E2B94F] shadow-2xl bg-gradient-to-br from-[#121016] via-[#5B1678] to-[#7D3B5E] text-[#FFF8FA] p-6 sm:p-8">
+        <div class="absolute -top-12 -right-12 w-56 h-56 rounded-full bg-[#E6528A]/30 blur-2xl"></div>
+        <div class="absolute -bottom-16 -left-16 w-64 h-64 rounded-full bg-[#E2B94F]/22 blur-2xl"></div>
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+          <div class="space-y-3 max-w-2xl">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-[#E2B94F]/60 text-xs font-bold tracking-wider uppercase text-[#FCEBA6]">
+              Agenda Oficial · Cali & Viajes
+            </span>
+            <h2 class="font-serif-glam text-3xl sm:text-4xl font-extrabold leading-tight">
+              ¡Hora de coordinar el próximo plan icónico!
+            </h2>
+            <p class="text-sm sm:text-base text-[#FDF0F3]/90 leading-relaxed">
+              Espacio compartido para <strong>DAY, GINNITA24, LALA y KK</strong>. Organicen su presupuesto de <strong>corto y largo plazo</strong>, revisen días disponibles, descubran planes según su mood del día y manden recordatorios por Gmail o Google Calendar.
+            </p>
+            <div class="flex flex-wrap gap-2.5 pt-2">
+              <button onclick="switchTab('excel')" class="btn-gold px-4 py-2.5 rounded-xl text-sm font-bold">
+                📊 Ver Tabla Excel
+              </button>
+              <button onclick="switchTab('profiles')" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-white/15 hover:bg-white/25 border border-white/30 transition">
+                💌 Completar mi Gmail y Presupuesto
+              </button>
+            </div>
+          </div>
+
+          <!-- KPI CARDS -->
+          <div class="grid grid-cols-2 gap-3 w-full lg:w-[390px] shrink-0">
+            <div class="rounded-2xl bg-white/12 border border-[#D4AF37]/45 p-4 backdrop-blur-sm">
+              <div class="text-xs text-[#F3E5AB] font-medium">Corto Plazo (Combinado)</div>
+              <div id="kpiShortBudget" class="font-serif-glam text-xl sm:text-2xl font-bold mt-1">$0</div>
+              <div class="text-[11px] text-[#FDF0F3]/75 mt-0.5">Asados, cafés, salidas</div>
+            </div>
+            <div class="rounded-2xl bg-white/12 border border-[#D4AF37]/45 p-4 backdrop-blur-sm">
+              <div class="text-xs text-[#F3E5AB] font-medium">Largo Plazo (Ahorro)</div>
+              <div id="kpiLongBudget" class="font-serif-glam text-xl sm:text-2xl font-bold mt-1">$0</div>
+              <div class="text-[11px] text-[#FDF0F3]/75 mt-0.5">Viajes & Glamping</div>
+            </div>
+            <div class="rounded-2xl bg-white/12 border border-[#D4AF37]/45 p-4 backdrop-blur-sm">
+              <div class="text-xs text-[#F3E5AB] font-medium">Planes Activos</div>
+              <div id="kpiPlanCount" class="font-serif-glam text-xl sm:text-2xl font-bold mt-1">0</div>
+              <div class="text-[11px] text-[#FDF0F3]/75 mt-0.5">Con ejemplos incluidos</div>
+            </div>
+            <div class="rounded-2xl bg-white/12 border border-[#D4AF37]/45 p-4 backdrop-blur-sm">
+              <div class="text-xs text-[#F3E5AB] font-medium">Días Libres (Las 4)</div>
+              <div id="kpiFreeDays" class="font-serif-glam text-xl sm:text-2xl font-bold mt-1">0</div>
+              <div class="text-[11px] text-[#FDF0F3]/75 mt-0.5">En el mes actual</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MOOD RECOMMENDER WIDGET -->
+      <div class="card-glam rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h3 class="font-serif-glam text-2xl font-bold text-[#6D0825]">✨ ¿Y hoy qué vamos a hacer pues?</h3>
+            <p class="text-sm text-[#4A071C]/75">Escoge tu mood del día y mira el parche recomendado en Cali & el Valle pa' mandarlo de una a la Tabla Excel.</p>
+          </div>
+        </div>
+        <div id="moodButtons" class="flex flex-wrap gap-2"></div>
+        <div class="gold-divider"></div>
+        <div id="moodRecommendations" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+      </div>
+
+      <!-- SPONTANEOUS PLANS & COMMENTS BOARD -->
+      <div class="card-glam rounded-3xl p-5 sm:p-6 space-y-4">
+        <div>
+          <h3 class="font-serif-glam text-2xl font-bold text-[#6D0825]">💬 Muro de Planes Espontáneos</h3>
+          <p class="text-sm text-[#4A071C]/75">¿Se te ocurrió un parche de repente? Escribe: <em>"Chicas, quiero hacer esto..."</em> y nos ponemos de acuerdo de una.</p>
+        </div>
+        <form onsubmit="addSpontaneousComment(event)" class="grid grid-cols-1 md:grid-cols-4 gap-2.5">
+          <input id="spontText" required placeholder="Chicas, quiero hacer esto..." class="md:col-span-2 px-3 py-2 rounded-xl border border-[#D4AF37]/60 bg-white text-sm" />
+          <input id="spontDate" type="date" class="px-3 py-2 rounded-xl border border-[#D4AF37]/60 bg-white text-sm" />
+          <button type="submit" class="btn-crimson px-4 py-2 rounded-xl text-sm font-bold">Publicar idea 💬</button>
+        </form>
+        <div id="spontaneousList" class="space-y-2.5 max-h-72 overflow-y-auto pr-1"></div>
+      </div>
+
+      <!-- UPCOMING PLANS PREVIEW -->
+      <div class="card-glam rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="font-serif-glam text-2xl font-bold text-[#6D0825]">🔥 Próximos Planes Destacados</h3>
+            <p class="text-sm text-[#4A071C]/75">Los planes iniciales tienen la etiqueta <span class="px-1.5 py-0.5 text-[10px] font-bold rounded bg-amber-100 text-amber-800 border border-amber-300">EJEMPLO</span> para que puedan editarlos libremente.</p>
+          </div>
+          <button onclick="switchTab('excel')" class="text-sm font-bold text-[#8B0D32] hover:underline">Ver todos →</button>
+        </div>
+        <div id="dashboardPlans" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: PROFILES (DAY, GINNITA24, LALA, KK)                -->
+    <!-- ========================================================= -->
+    <section id="tab-profiles" class="tab-panel hidden space-y-6">
+      <div class="card-glam rounded-3xl p-5 sm:p-6">
+        <h2 class="font-serif-glam text-2xl sm:text-3xl font-bold text-[#6D0825]">💋 Perfiles de Las 4</h2>
+        <p class="text-sm text-[#4A071C]/80 mt-1">
+          Cada una puede ingresar su <strong>Gmail</strong>, su <strong>presupuesto a corto plazo</strong>, su <strong>presupuesto a largo plazo</strong>, sus gustos, una <strong>nota explicando qué días le queda mejor</strong> y bloquear las fechas en las que no está disponible.
+        </p>
+      </div>
+      <div id="profilesGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: EXCEL MASTER TABLE                                 -->
+    <!-- ========================================================= -->
+    <section id="tab-excel" class="tab-panel hidden space-y-5">
+      <div class="card-glam rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div>
+            <h2 class="font-serif-glam text-2xl sm:text-3xl font-bold text-[#6D0825]">📊 Tabla Maestra Excel</h2>
+            <p class="text-sm text-[#4A071C]/75">Edita precios, aportes individuales y tipo de presupuesto (Corto o Largo Plazo) directamente en la tabla.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="filterBudgetType" onchange="renderExcelTable()" class="px-3 py-2 rounded-xl border border-[#D4AF37]/60 bg-white text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#8B0D32]">
+              <option value="ALL">Todos los presupuestos</option>
+              <option value="Corto Plazo">⚡ Corto Plazo</option>
+              <option value="Largo Plazo">✈️ Largo Plazo</option>
+            </select>
+            <select id="filterCategory" onchange="renderExcelTable()" class="px-3 py-2 rounded-xl border border-[#D4AF37]/60 bg-white text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#8B0D32]">
+              <option value="ALL">Todas las categorías</option>
+              <option value="Asado / Comida">Asado / Comida</option>
+              <option value="Restaurante / Café">Restaurante / Café</option>
+              <option value="Viaje / Glamping">Viaje / Glamping</option>
+              <option value="Salir a tomar">Salir a tomar</option>
+              <option value="Bienestar / Deporte">Bienestar / Deporte</option>
+            </select>
+            <button onclick="openNewPlanModal()" class="btn-crimson px-4 py-2 rounded-xl text-xs sm:text-sm font-bold">
+              ＋ Agregar Fila
+            </button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto rounded-2xl border border-[#D4AF37]/60 shadow-inner">
+          <table class="excel-table w-full text-left border-collapse text-xs sm:text-sm min-w-[1050px]">
+            <thead>
+              <tr>
+                <th class="p-3">Plan & Fecha</th>
+                <th class="p-3">Presupuesto</th>
+                <th class="p-3">Total (COP)</th>
+                <th class="p-3 text-center">DAY</th>
+                <th class="p-3 text-center">GINNITA24</th>
+                <th class="p-3 text-center">LALA</th>
+                <th class="p-3 text-center">KK</th>
+                <th class="p-3 text-center">Balance</th>
+                <th class="p-3">Estado</th>
+                <th class="p-3 text-center">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="excelTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 4: CALENDAR OF COINCIDENCES                           -->
+    <!-- ========================================================= -->
+    <section id="tab-calendar" class="tab-panel hidden space-y-5">
+      <div class="card-glam rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h2 class="font-serif-glam text-2xl sm:text-3xl font-bold text-[#6D0825]">📅 Calendario de Coincidencias</h2>
+            <p class="text-sm text-[#4A071C]/75">En <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold text-xs">verde</span> los días en que las 4 están libres. Haz clic en cualquier día para ver detalles.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="changeCalendarMonth(-1)" class="px-3 py-1.5 rounded-xl bg-[#FDF0F3] hover:bg-[#F7C7D4] border border-[#D4AF37]/50 font-bold text-[#6D0825]">←</button>
+            <span id="calendarMonthLabel" class="font-serif-glam text-lg sm:text-xl font-bold text-[#6D0825] min-w-[170px] text-center"></span>
+            <button onclick="changeCalendarMonth(1)" class="px-3 py-1.5 rounded-xl bg-[#FDF0F3] hover:bg-[#F7C7D4] border border-[#D4AF37]/50 font-bold text-[#6D0825]">→</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-7 gap-1.5 text-center text-xs font-bold text-[#8B0D32] uppercase tracking-wider">
+          <div>Dom</div><div>Lun</div><div>Mar</div><div>Mié</div><div>Jue</div><div>Vie</div><div>Sáb</div>
+        </div>
+        <div id="calendarGrid" class="grid grid-cols-7 gap-1.5 sm:gap-2"></div>
+
+        <div class="gold-divider my-4"></div>
+        <h3 class="font-serif-glam text-lg font-bold text-[#6D0825]">📝 ¿Qué días le queda mejor a cada una?</h3>
+        <div id="availabilityNotesSummary" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 5: EXPLORER (CALI & VIAJES)                           -->
+    <!-- ========================================================= -->
+    <section id="tab-explorer" class="tab-panel hidden space-y-6">
+      <div class="card-glam rounded-3xl p-5 sm:p-6 space-y-4">
+        <h2 class="font-serif-glam text-2xl sm:text-3xl font-bold text-[#6D0825]">🛍️ Explorador Rápido: Cali & Viajes</h2>
+        <p class="text-sm text-[#4A071C]/75">Accesos directos para comparar precios de mercado (asados), estadías en Lago Calima y lugares en Cali.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <a href="https://www.exito.com/" target="_blank" rel="noopener" class="p-4 rounded-2xl border-2 border-[#D4AF37]/50 bg-[#FFFDF0] hover:shadow-lg transition flex items-center gap-3">
+            <span class="text-3xl">🥩</span>
+            <div>
+              <div class="font-bold text-[#6D0825]">Éxito (Asados & Mercado)</div>
+              <div class="text-xs text-[#4A071C]/70">Ofertas en carnes, bebidas y carbón</div>
+            </div>
+          </a>
+          <a href="https://www.carulla.com/" target="_blank" rel="noopener" class="p-4 rounded-2xl border-2 border-[#D4AF37]/50 bg-[#F4FBF4] hover:shadow-lg transition flex items-center gap-3">
+            <span class="text-3xl">🍷</span>
+            <div>
+              <div class="font-bold text-[#6D0825]">Carulla (Vinos & Picadas)</div>
+              <div class="text-xs text-[#4A071C]/70">Quesos, licores y snacks premium</div>
+            </div>
+          </a>
+          <a href="https://www.booking.com/searchresults.es.html?ss=Lago+Calima&group_adults=4" target="_blank" rel="noopener" class="p-4 rounded-2xl border-2 border-[#D4AF37]/50 bg-[#F0F7FF] hover:shadow-lg transition flex items-center gap-3">
+            <span class="text-3xl">⛺</span>
+            <div>
+              <div class="font-bold text-[#6D0825]">Booking — Lago Calima (4)</div>
+              <div class="text-xs text-[#4A071C]/70">Glampings y cabañas para las 4</div>
+            </div>
+          </a>
+          <a href="https://www.airbnb.com.co/s/Lago-Calima--Colombia/homes?adults=4" target="_blank" rel="noopener" class="p-4 rounded-2xl border-2 border-[#D4AF37]/50 bg-[#FFF0F3] hover:shadow-lg transition flex items-center gap-3">
+            <span class="text-3xl">🏡</span>
+            <div>
+              <div class="font-bold text-[#6D0825]">Airbnb — Fincas & Glamping</div>
+              <div class="text-xs text-[#4A071C]/70">Opciones con piscina y vista</div>
+            </div>
+          </a>
+          <a href="https://www.google.com/maps/search/restaurantes+y+brunch+en+Cali/" target="_blank" rel="noopener" class="p-4 rounded-2xl border-2 border-[#D4AF37]/50 bg-[#FDF0F3] hover:shadow-lg transition flex items-center gap-3">
+            <span class="text-3xl">🥂</span>
+            <div>
+              <div class="font-bold text-[#6D0825]">Google Maps — Brunch Cali</div>
+              <div class="text-xs text-[#4A071C]/70">Restaurantes, cafés y rooftops</div>
+            </div>
+          </a>
+          <a href="https://www.despegar.com.co/" target="_blank" rel="noopener" class="p-4 rounded-2xl border-2 border-[#D4AF37]/50 bg-[#F5F0FF] hover:shadow-lg transition flex items-center gap-3">
+            <span class="text-3xl">✈️</span>
+            <div>
+              <div class="font-bold text-[#6D0825]">Despegar — Vuelos & Paquetes</div>
+              <div class="text-xs text-[#4A071C]/70">Escapadas de fin de semana</div>
+            </div>
+          </a>
+          <a href="https://www.latamairlines.com/co/es" target="_blank" rel="noopener" class="p-4 rounded-2xl border-2 border-[#D4AF37]/50 bg-[#FFF0F6] hover:shadow-lg transition flex items-center gap-3">
+            <span class="text-3xl">🛫</span>
+            <div>
+              <div class="font-bold text-[#6D0825]">LATAM Airlines</div>
+              <div class="text-xs text-[#4A071C]/70">Vuelos y promociones desde Cali</div>
+            </div>
+          </a>
+          <a href="https://www.kayak.com.co/" target="_blank" rel="noopener" class="p-4 rounded-2xl border-2 border-[#D4AF37]/50 bg-[#FFF6EE] hover:shadow-lg transition flex items-center gap-3">
+            <span class="text-3xl">🧭</span>
+            <div>
+              <div class="font-bold text-[#6D0825]">KAYAK — Comparador</div>
+              <div class="text-xs text-[#4A071C]/70">Compara vuelos, hoteles y autos</div>
+            </div>
+          </a>
+        </div>
+
+        <div class="gold-divider my-4"></div>
+        <div class="space-y-3">
+          <h3 class="font-serif-glam text-lg font-bold text-[#6D0825]">📌 Mis enlaces importantes guardados</h3>
+          <form onsubmit="addSavedExplorerLink(event)" class="grid grid-cols-1 md:grid-cols-4 gap-2.5">
+            <input id="savedLinkName" required placeholder="Nombre (ej: Glamping La Palma)" class="px-3 py-2 rounded-xl border border-[#D4AF37]/60 bg-white text-xs sm:text-sm" />
+            <input id="savedLinkDesc" required placeholder="¿De qué es / para qué sirve?" class="px-3 py-2 rounded-xl border border-[#D4AF37]/60 bg-white text-xs sm:text-sm" />
+            <input id="savedLinkUrl" type="url" required placeholder="https://..." class="px-3 py-2 rounded-xl border border-[#D4AF37]/60 bg-white text-xs sm:text-sm" />
+            <button type="submit" class="btn-gold px-4 py-2 rounded-xl text-xs sm:text-sm font-bold">＋ Guardar enlace</button>
+          </form>
+          <div id="savedExplorerLinksGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </div>
+      </div>
+
+      <!-- QUICK ADD FORM -->
+      <div class="card-glam rounded-3xl p-5 sm:p-6">
+        <h3 class="font-serif-glam text-xl font-bold text-[#6D0825] mb-3">➕ Agregar enlace encontrado directo a la Tabla Excel</h3>
+        <form onsubmit="handleQuickExplorerAdd(event)" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-3">
+          <input id="qTitle" required placeholder="Nombre del plan" class="px-3 py-2 rounded-xl border border-[#D4AF37]/60 bg-white text-sm" />
+          <input id="qDate" type="date" required class="px-3 py-2 rounded-xl border border-[#D4AF37]/60 bg-white text-sm" />
+          <input id="qTotal" type="number" required placeholder="Total (COP)" class="px-3 py-2 rounded-xl border border-[#D4AF37]/60 bg-white text-sm" />
+          <input id="qLink" type="url" placeholder="https://..." class="px-3 py-2 rounded-xl border border-[#D4AF37]/60 bg-white text-sm" />
+          <button type="submit" class="btn-crimson px-4 py-2 rounded-xl text-sm font-bold">Agregar a Tabla</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 6: REMINDERS & VOTING                                 -->
+    <!-- ========================================================= -->
+    <section id="tab-reminders" class="tab-panel hidden space-y-5">
+      <div class="card-glam rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h2 class="font-serif-glam text-2xl sm:text-3xl font-bold text-[#6D0825]">💌 Recordatorios & Votación</h2>
+            <p class="text-sm text-[#4A071C]/75">Genera invitaciones listas para <strong>Google Calendar</strong> y correos para <strong>Gmail</strong> usando los correos que cada una registró.</p>
+          </div>
+          <select id="reminderPlanSelect" onchange="renderReminderPanel()" class="px-3 py-2 rounded-xl border border-[#D4AF37]/60 bg-white text-sm font-semibold"></select>
+        </div>
+        <div id="reminderContent"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PLAN CREATE / EDIT MODAL -->
+  <div id="planModal" class="fixed inset-0 z-50 hidden bg-[#4A071C]/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="card-glam rounded-3xl max-w-lg w-full p-6 space-y-4 border-2 border-[#D4AF37]">
+      <div class="flex items-center justify-between">
+        <h3 id="planModalTitle" class="font-serif-glam text-2xl font-bold text-[#6D0825]">Nuevo Plan</h3>
+        <button onclick="closePlanModal()" class="w-8 h-8 rounded-full bg-[#FDF0F3] hover:bg-[#F7C7D4] text-[#6D0825] font-bold">✕</button>
+      </div>
+      <form onsubmit="savePlanFromModal(event)" class="space-y-3">
+        <input type="hidden" id="mId" />
+        <div>
+          <label class="block text-xs font-bold text-[#6D0825] mb-1">Nombre del plan</label>
+          <input id="mTitle" required class="w-full px-3 py-2 rounded-xl border border-[#D4AF37]/60 bg-white text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-[#6D0825] mb-1">Fecha</label>
+            <input id="mDate" type="date" required class="w-full px-3 py-2 rounded-xl border border-[#D4AF37]/60 bg-white text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#6D0825] mb-1">Tipo de Presupuesto</label>
+            <select id="mBudgetType" class="w-full px-3 py-2 rounded-xl border border-[#D4AF37]/60 bg-white text-sm">
+              <option value="Corto Plazo">⚡ Corto Plazo</option>
+              <option value="Largo Plazo">✈️ Largo Plazo</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-[#6D0825] mb-1">Categoría</label>
+            <select id="mCategory" class="w-full px-3 py-2 rounded-xl border border-[#D4AF37]/60 bg-white text-sm">
+              <option>Asado / Comida</option>
+              <option>Restaurante / Café</option>
+              <option>Viaje / Glamping</option>
+              <option>Salir a tomar</option>
+              <option>Bienestar / Deporte</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#6D0825] mb-1">Total Estimado (COP)</label>
+            <input id="mTotal" type="number" required class="w-full px-3 py-2 rounded-xl border border-[#D4AF37]/60 bg-white text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-[#6D0825] mb-1">Enlace (Éxito, Booking, Maps...)</label>
+          <input id="mLink" type="url" placeholder="https://..." class="w-full px-3 py-2 rounded-xl border border-[#D4AF37]/60 bg-white text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-[#6D0825] mb-1">Notas / Lugar</label>
+          <textarea id="mNotes" rows="2" class="w-full px-3 py-2 rounded-xl border border-[#D4AF37]/60 bg-white text-sm"></textarea>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="closePlanModal()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-[#FDF0F3] text-[#6D0825]">Cancelar</button>
+          <button type="submit" class="btn-crimson px-5 py-2 rounded-xl text-sm font-bold">Guardar Plan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- DAY DETAIL MODAL -->
+  <div id="dayModal" class="fixed inset-0 z-50 hidden bg-[#2B2633]/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="card-glam rounded-3xl max-w-md w-full p-6 space-y-4 border-2 border-[#E2B94F]">
+      <div class="flex items-center justify-between">
+        <h3 id="dayModalTitle" class="font-serif-glam text-xl font-bold text-[#5B1678]">Detalle del día</h3>
+        <button onclick="closeDayModal()" class="w-8 h-8 rounded-full bg-[#FFF0F5] text-[#5B1678] font-bold">✕</button>
+      </div>
+      <div id="dayModalBody" class="space-y-3 text-sm"></div>
+    </div>
+  </div>
+
+  <!-- USER IDENTITY / PIN MODAL -->
+  <div id="userModal" class="fixed inset-0 z-50 hidden bg-[#2B2633]/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="card-glam rounded-3xl max-w-sm w-full p-6 space-y-4 border-2 border-[#E2B94F]">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif-glam text-xl font-bold text-[#6A2C8A]">👤 ¿Quién eres?</h3>
+        <button onclick="closeUserModal()" class="w-8 h-8 rounded-full bg-[#FFF0F5] text-[#6A2C8A] font-bold">✕</button>
+      </div>
+      <p class="text-xs text-[#2B2633]/75">Elige tu usuario y (si quieres) crea o usa tu clave personal para confirmar tus votos.</p>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-[#6A2C8A] mb-1">Usuario</label>
+          <select id="loginUserSelect" class="w-full px-3 py-2 rounded-xl border border-[#D4AF37]/60 bg-white text-sm font-semibold">
+            <option value="day">📷 DAY</option>
+            <option value="ginnita24">🎮 GINNITA24</option>
+            <option value="lala">💜 LALA</option>
+            <option value="kk">🎧 KK</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-[#6A2C8A] mb-1">Contraseña / PIN personal (opcional)</label>
+          <input id="loginPinInput" type="password" placeholder="Ej: 1234" class="w-full px-3 py-2 rounded-xl border border-[#D4AF37]/60 bg-white text-sm" />
+        </div>
+        <button onclick="confirmUserIdentity()" class="w-full btn-crimson py-2.5 rounded-xl text-sm font-bold">Confirmar identidad</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING MUSIC / VIBE PLAYER -->
+  <div class="fixed bottom-4 left-4 right-4 sm:right-auto sm:w-[360px] z-40 rounded-2xl bg-[#2B2633]/95 text-white border-2 border-[#E2B94F]/75 shadow-2xl p-3 flex items-center justify-between gap-3 backdrop-blur-md">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <button id="musicPlayBtn" onclick="toggleVibeMusic()" class="w-10 h-10 shrink-0 rounded-xl bg-gradient-to-br from-[#6A2C8A] to-[#E6528A] border border-[#FCEBA6]/60 flex items-center justify-center text-lg shadow-lg hover:scale-105 transition">
+        ▶️
+      </button>
+      <div class="min-w-0">
+        <div class="text-xs font-bold text-[#FCEBA6] truncate">🎶 Vibes · Música</div>
+        <div id="musicStatus" class="text-[11px] text-white/75 truncate">Reproduce o elige tu estilo</div>
+      </div>
+    </div>
+    <div class="flex items-center gap-1.5 shrink-0">
+      <a href="https://open.spotify.com/search/rock%20en%20espa%C3%B1ol" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-lg bg-[#1DB954]/20 border border-[#1DB954]/50 text-[#86efac] text-[10px] font-bold hover:bg-[#1DB954]/30 transition">Spotify</a>
+      <a href="https://www.youtube.com/results?search_query=musica+variada+rock+en+espanol+andres+cepeda" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-lg bg-[#E6528A]/25 border border-[#FF94B2]/50 text-[#FFD1DF] text-[10px] font-bold hover:bg-[#E6528A]/40 transition">YT</a>
+    </div>
+  </div>
+
+  <!-- FLOATING MUSIC / VIBE PLAYER ("Suzuki" & Chill Groove) -->
+  <div class="fixed bottom-4 left-4 right-4 sm:right-auto sm:w-[360px] z-40 rounded-2xl bg-[#121016]/95 text-white border-2 border-[#E2B94F]/75 shadow-2xl p-3 flex items-center justify-between gap-3 backdrop-blur-md">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <button id="musicPlayBtn" onclick="toggleVibeMusic()" class="w-10 h-10 shrink-0 rounded-xl bg-gradient-to-br from-[#5B1678] to-[#E6528A] border border-[#FCEBA6]/60 flex items-center justify-center text-lg shadow-lg hover:scale-105 transition">
+        ▶️
+      </button>
+      <div class="min-w-0">
+        <div class="text-xs font-bold text-[#FCEBA6] truncate">🎶 Vibe: Suzuki & Girlies</div>
+        <div id="musicStatus" class="text-[11px] text-white/75 truncate">Toca play para ambiente chill</div>
+      </div>
+    </div>
+    <div class="flex items-center gap-1.5 shrink-0">
+      <a href="https://open.spotify.com/search/Suzuki" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-lg bg-[#1DB954]/20 border border-[#1DB954]/50 text-[#86efac] text-[10px] font-bold hover:bg-[#1DB954]/30 transition">Spotify</a>
+      <a href="https://www.youtube.com/results?search_query=Suzuki+cancion" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-lg bg-[#E6528A]/25 border border-[#FF94B2]/50 text-[#FFD1DF] text-[10px] font-bold hover:bg-[#E6528A]/40 transition">YT</a>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT LOGIC (Cloud Sync + localStorage fallback)     -->
+  <!-- ========================================================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const STORAGE_KEY = 'las_chuponas_plan_hub_v2';
+    const ALL_PREFS = ['Asado / Comida', 'Restaurante / Café', 'Viaje / Glamping', 'Salir a tomar', 'Bienestar / Deporte'];
+    const MONTHS_ES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+
+    const MOOD_DATA = [
+      {
+        id: 'relax',
+        label: '🧖‍♀️ Descansar / Spa',
+        recs: [
+          { title: 'Tarde de Spa & Masajes en Pance', cat: 'Bienestar / Deporte', total: 480000, type: 'Corto Plazo', link: 'https://www.google.com/maps/search/spa+en+Pance+Cali/', note: 'Circuito hídrico + masaje relajante para las 4.' },
+          { title: 'Día de piscina y sol en Rozo', cat: 'Bienestar / Deporte', total: 320000, type: 'Corto Plazo', link: 'https://www.google.com/maps/search/pasadia+en+Rozo+Valle/', note: 'Pasadía tranquilo con almuerzo incluido.' },
+          { title: 'Noche de Glamping zen en Dapa', cat: 'Viaje / Glamping', total: 960000, type: 'Largo Plazo', link: 'https://www.airbnb.com.co/s/Dapa--Valle-del-Cauca/homes?adults=4', note: 'Clima frío, fogata y vista panorámica.' }
+        ]
+      },
+      {
+        id: 'vent',
+        label: '🥊 Desquitarme / Boxeo',
+        recs: [
+          { title: 'Clase grupal de Boxeo / Kickboxing', cat: 'Bienestar / Deporte', total: 160000, type: 'Corto Plazo', link: 'https://www.google.com/maps/search/club+de+boxeo+en+Cali/', note: 'Descargar estrés y luego batido proteico.' },
+          { title: 'Senderismo al Cerro de las Tres Cruces', cat: 'Bienestar / Deporte', total: 80000, type: 'Corto Plazo', link: 'https://www.google.com/maps/search/Cerro+de+las+Tres+Cruces+Cali/', note: 'Subir temprano + desayuno típico arriba.' },
+          { title: 'Tarde de Bolos & Cocteles', cat: 'Salir a tomar', total: 300000, type: 'Corto Plazo', link: 'https://www.google.com/maps/search/bolos+en+Cali/', note: 'Reto entre las 4 con premio para la ganadora.' }
+        ]
+      },
+      {
+        id: 'food',
+        label: '🥂 Comer rico / Brunch',
+        recs: [
+          { title: 'Brunch aesthetic en El Peñón', cat: 'Restaurante / Café', total: 280000, type: 'Corto Plazo', link: 'https://www.google.com/maps/search/brunch+El+Penon+Cali/', note: 'Mimosas, fotos lindas y postres.' },
+          { title: 'Asado en casa con ofertas del Éxito', cat: 'Asado / Comida', total: 260000, type: 'Corto Plazo', link: 'https://www.exito.com/', note: 'Cortes de carne, chorizo, guacamole y bebidas.' },
+          { title: 'Cena italiana en Granada', cat: 'Restaurante / Café', total: 360000, type: 'Corto Plazo', link: 'https://www.google.com/maps/search/restaurante+italiano+Granada+Cali/', note: 'Pastas artesanales y vino rosado.' }
+        ]
+      },
+      {
+        id: 'drinks',
+        label: '🍸 Salir a tomar',
+        recs: [
+          { title: 'Rooftop & Cócteles al atardecer', cat: 'Salir a tomar', total: 340000, type: 'Corto Plazo', link: 'https://www.google.com/maps/search/rooftop+bares+en+Cali/', note: 'Dress code rosado y dorado.' },
+          { title: 'Noche de Vinos & Tabla de Quesos', cat: 'Salir a tomar', total: 220000, type: 'Corto Plazo', link: 'https://www.carulla.com/', note: 'Plan íntimo de chisme y música.' },
+          { title: 'Salsa & Farra en Cali', cat: 'Salir a tomar', total: 400000, type: 'Corto Plazo', link: 'https://www.google.com/maps/search/discotecas+salsa+Cali/', note: 'Noche de baile completa.' }
+        ]
+      },
+      {
+        id: 'trip',
+        label: '✈️ Aventura / Viaje',
+        recs: [
+          { title: 'Glamping Lago Calima (Fin de semana)', cat: 'Viaje / Glamping', total: 1400000, type: 'Largo Plazo', link: 'https://www.booking.com/searchresults.es.html?ss=Lago+Calima&group_adults=4', note: 'Lancha, atardecer y jacuzzi para 4.' },
+          { title: 'Escapada al Eje Cafetero', cat: 'Viaje / Glamping', total: 2200000, type: 'Largo Plazo', link: 'https://www.despegar.com.co/', note: 'Salento, Valle del Cocora y café.' },
+          { title: 'Viaje a San Andrés (Ahorro)', cat: 'Viaje / Glamping', total: 4800000, type: 'Largo Plazo', link: 'https://www.despegar.com.co/', note: 'Meta de ahorro a largo plazo.' }
+        ]
+      }
+    ];
+
+    function getDefaultState() {
+      return {
+        selectedMood: 'relax',
+        calYear: 2026,
+        calMonth: 11,
+        heroPhoto: null,
+        heroPhotoGrayscale: true,
+        activeUserId: null,
+        friends: [
+          {
+            id: 'day', name: 'DAY', emoji: '📷', color: '#6A2C8A',
+            gmail: '', pin: '', shortBudget: 150000, longBudget: 600000,
+            prefs: ['Asado / Comida', 'Viaje / Glamping'],
+            availabilityNote: 'Viernes por la noche y fines de semana en Cali.',
+            unavailableDates: ['2026-12-24']
+          },
+          {
+            id: 'ginnita24', name: 'GINNITA24', emoji: '🎮', color: '#E6528A',
+            gmail: '', pin: '', shortBudget: 120000, longBudget: 500000,
+            prefs: ['Restaurante / Café', 'Salir a tomar'],
+            availabilityNote: 'Sábados todo el día y domingos desde el mediodía.',
+            unavailableDates: ['2026-12-20']
+          },
+          {
+            id: 'lala', name: 'LALA', emoji: '💜', color: '#5B1678',
+            gmail: '', pin: '', shortBudget: 140000, longBudget: 550000,
+            prefs: ['Bienestar / Deporte', 'Viaje / Glamping'],
+            availabilityNote: 'Prefiere planes de día o glamping fuera de la ciudad.',
+            unavailableDates: ['2026-12-19']
+          },
+          {
+            id: 'kk', name: 'KK', emoji: '🎧', color: '#8A4A6B',
+            gmail: '', pin: '', shortBudget: 130000, longBudget: 450000,
+            prefs: ['Asado / Comida', 'Salir a tomar'],
+            availabilityNote: 'Disponible fines de semana avisando con 3 días.',
+            unavailableDates: ['2026-12-25']
+          }
+        ],
+        plans: [
+          {
+            id: 'p1', title: 'Día de Asado (EJEMPLO)', date: '2026-12-28',
+            category: 'Asado / Comida', budgetType: 'Corto Plazo',
+            total: 280000,
+            shares: { day: 70000, ginnita24: 70000, lala: 70000, kk: 70000 },
+            votes: { day: 'Sí', ginnita24: 'Sí', lala: 'Sí', kk: 'Pendiente' },
+            status: 'Confirmando', isExample: true,
+            link: 'https://www.exito.com/',
+            notes: 'Comprar carnes en oferta del Éxito + bebidas y guacamole.'
+          },
+          {
+            id: 'p2', title: 'Glamping Lago Calima (EJEMPLO)', date: '2027-01-16',
+            category: 'Viaje / Glamping', budgetType: 'Largo Plazo',
+            total: 1400000,
+            shares: { day: 350000, ginnita24: 350000, lala: 350000, kk: 350000 },
+            votes: { day: 'Sí', ginnita24: 'Sí', lala: 'Sí', kk: 'Sí' },
+            status: 'Ahorrando', isExample: true,
+            link: 'https://www.booking.com/searchresults.es.html?ss=Lago+Calima&group_adults=4',
+            notes: 'Meta de ahorro para las 4. Incluye jacuzzi y desayuno.'
+          }
+        ],
+        spontaneous: [
+          {
+            id: 's1', authorId: 'day', text: 'Chicas, si hacemos un choladito o nos vamos por un café al Peñón este finde?',
+            date: '2027-01-03', createdAt: 'Ejemplo'
+          }
+        ],
+        savedLinks: []
+      };
+    }
+
+    let state = loadLocalState();
+    let isCloudReady = false;
+    let docRef = null;
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {
+        console.warn('localStorage load error:', e);
+      }
+      return getDefaultState();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('localStorage save error:', e);
+      }
+      if (isCloudReady && docRef) {
+        setDoc(docRef, { payload: JSON.stringify(state), updatedAt: Date.now() }).catch((err) => {
+          console.warn('Cloud save failed:', err);
+        });
+      }
+    }
+
+    async function initCloudSync() {
+      const badge = document.getElementById('syncStatusBadge');
+      try {
+        // Tu configuración oficial de Firebase (las-chuponas-plan-hub-dc95d)
+        const firebaseConfig = {
+          apiKey: "AIzaSyDRxQQ8FPZdVHaEDPNdF88Kvl8NCdzOuMI",
+          authDomain: "las-chuponas-plan-hub-dc95d.firebaseapp.com",
+          projectId: "las-chuponas-plan-hub-dc95d",
+          storageBucket: "las-chuponas-plan-hub-dc95d.firebasestorage.app",
+          messagingSenderId: "578518157436",
+          appId: "1:578518157436:web:9fa7260957be41be34a1f9"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const appId = 'las-chuponas-plan-hub-dc95d';
+
+        // Inicio de sesión anónimo automático para leer/guardar en la nube
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+        if (!auth.currentUser) return;
+
+        docRef = doc(db, 'artifacts', appId, 'public', 'data', 'laschuponas_hub', 'shared_state');
+        isCloudReady = true;
+        if (badge) {
+          badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse"></span> Sincronizado en la nube';
+        }
+        onSnapshot(docRef, (snap) => {
+          if (snap.exists() && snap.data().payload) {
+            state = JSON.parse(snap.data().payload);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            renderAll();
+          }
+        }, (err) => {
+          console.warn('Snapshot error:', err);
+        });
+      } catch (err) {
+        console.warn('Cloud sync unavailable, using localStorage:', err);
+      }
+    }
+
+    function fmtCOP(n) {
+      return '$' + Math.round(Number(n) || 0).toLocaleString('es-CO');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      const target = document.getElementById('tab-' + tabName);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        if (btn.dataset.tab === tabName) {
+          btn.classList.add('tab-active');
+          btn.classList.remove('bg-white/10');
+        } else {
+          btn.classList.remove('tab-active');
+          btn.classList.add('bg-white/10');
+        }
+      });
+      renderAll();
+    }
+
+    function getFreeDaysCount(year, month) {
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      let free = 0;
+      for (let d = 1; d <= daysInMonth; d++) {
+        const ds = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const blocked = state.friends.some(f => (f.unavailableDates || []).includes(ds));
+        if (!blocked) free++;
+      }
+      return free;
+    }
+
+    function renderMoodWidget() {
+      const btnWrap = document.getElementById('moodButtons');
+      const recWrap = document.getElementById('moodRecommendations');
+      if (!btnWrap || !recWrap) return;
+
+      btnWrap.innerHTML = MOOD_DATA.map(m => `
+        <button onclick="selectMood('${m.id}')" class="px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border transition ${
+          state.selectedMood === m.id
+            ? 'btn-crimson border-[#D4AF37]'
+            : 'bg-[#FDF0F3] text-[#6D0825] border-[#E899AE] hover:bg-[#F7C7D4]'
+        }">${m.label}</button>
+      `).join('');
+
+      const activeMood = MOOD_DATA.find(m => m.id === state.selectedMood) || MOOD_DATA[0];
+      recWrap.innerHTML = activeMood.recs.map((r, idx) => `
+        <div class="rounded-2xl border border-[#D4AF37]/50 bg-[#FFF9F5] p-4 flex flex-col justify-between gap-3 hover:shadow-md transition">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${r.type === 'Largo Plazo' ? 'bg-purple-100 text-purple-800' : 'bg-rose-100 text-rose-800'}">${r.type}</span>
+              <span class="text-xs font-bold text-[#8B0D32]">${fmtCOP(r.total)}</span>
+            </div>
+            <h4 class="font-bold text-[#4A071C] text-sm">${r.title}</h4>
+            <p class="text-xs text-[#4A071C]/75">${r.note}</p>
+          </div>
+          <div class="flex items-center gap-2 pt-1">
+            <button onclick="addMoodRecToExcel('${activeMood.id}', ${idx})" class="flex-1 btn-gold py-1.5 px-2.5 rounded-xl text-xs font-bold">＋ Al Excel</button>
+            <a href="${r.link}" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-[#E899AE] bg-white hover:bg-[#FDF0F3] text-[#6D0825]">Ver ↗</a>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function selectMood(id) {
+      state.selectedMood = id;
+      saveState();
+      renderMoodWidget();
+    }
+
+    function addMoodRecToExcel(moodId, idx) {
+      const mood = MOOD_DATA.find(m => m.id === moodId);
+      if (!mood || !mood.recs[idx]) return;
+      const r = mood.recs[idx];
+      const share = Math.round(r.total / 4);
+      const d = new Date();
+      d.setDate(d.getDate() + 7);
+      const dateStr = d.toISOString().split('T')[0];
+
+      state.plans.unshift({
+        id: 'p_' + Date.now(),
+        title: r.title,
+        date: dateStr,
+        category: r.cat,
+        budgetType: r.type,
+        total: r.total,
+        shares: { day: share, ginnita24: share, lala: share, kk: share },
+        votes: { day: 'Sí', ginnita24: 'Pendiente', lala: 'Pendiente', kk: 'Pendiente' },
+        status: 'Propuesto',
+        isExample: false,
+        link: r.link,
+        notes: r.note
+      });
+      saveState();
+      renderAll();
+      showToast('✨ Plan agregado a la Tabla Excel');
+    }
+
+    function renderDashboard() {
+      const shortSum = state.friends.reduce((a, f) => a + (Number(f.shortBudget) || 0), 0);
+      const longSum = state.friends.reduce((a, f) => a + (Number(f.longBudget) || 0), 0);
+
+      document.getElementById('kpiShortBudget').textContent = fmtCOP(shortSum);
+      document.getElementById('kpiLongBudget').textContent = fmtCOP(longSum);
+      document.getElementById('kpiPlanCount').textContent = state.plans.length;
+      document.getElementById('kpiFreeDays').textContent = getFreeDaysCount(state.calYear, state.calMonth);
+
+      renderMoodWidget();
+      renderSpontaneousBoard();
+
+      const wrap = document.getElementById('dashboardPlans');
+      wrap.innerHTML = state.plans.slice(0, 6).map(p => `
+        <div class="rounded-2xl border border-[#D4AF37]/50 bg-white p-4 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-3">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${p.budgetType === 'Largo Plazo' ? 'bg-purple-100 text-purple-800' : 'bg-rose-100 text-rose-800'}">${p.budgetType}</span>
+              ${p.isExample ? '<span class="px-1.5 py-0.5 text-[10px] font-bold rounded bg-amber-100 text-amber-800 border border-amber-300">EJEMPLO</span>' : ''}
+            </div>
+            <h4 class="font-serif-glam text-lg font-bold text-[#6D0825]">${p.title}</h4>
+            <div class="text-xs text-[#4A071C]/75">📅 ${p.date} · ${p.category}</div>
+            <p class="text-xs text-[#4A071C]/80">${p.notes || ''}</p>
+          </div>
+          <div class="pt-2 border-t border-[#FDF0F3] flex items-center justify-between">
+            <span class="font-bold text-[#8B0D32]">${fmtCOP(p.total)}</span>
+            <button onclick="openReminderForPlan('${p.id}')" class="text-xs font-bold text-[#6D0825] hover:underline">Recordatorio 💌</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderProfiles() {
+      const grid = document.getElementById('profilesGrid');
+      grid.innerHTML = state.friends.map(f => `
+        <div class="card-glam rounded-3xl p-5 sm:p-6 space-y-4 border-t-4" style="border-top-color:${f.color}">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl text-white shadow-md" style="background:${f.color}">${f.emoji}</div>
+              <div>
+                <h3 class="font-serif-glam text-2xl font-bold text-[#6D0825]">${f.name}</h3>
+                <p class="text-xs text-[#4A071C]/65">Integrante oficial</p>
+              </div>
+            </div>
+            <button onclick="saveFriendProfile('${f.id}')" class="btn-gold px-3.5 py-1.5 rounded-xl text-xs font-bold">Guardar</button>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-[#6D0825] mb-1">📧 Gmail (para recordatorios e invitaciones)</label>
+            <input id="gmail-${f.id}" type="email" value="${f.gmail || ''}" placeholder="ejemplo@gmail.com" class="w-full px-3 py-2 rounded-xl border border-[#D4AF37]/60 bg-white text-sm" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-[#6D0825] mb-1">✨ Tu Emoji (puedes cambiarlo cuando quieras)</label>
+            <input id="emoji-${f.id}" type="text" maxlength="4" value="${f.emoji || '✨'}" class="w-24 px-3 py-2 rounded-xl border border-[#D4AF37]/60 bg-white text-center text-lg" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-[#6D0825] mb-1">⚡ Presupuesto Corto Plazo</label>
+              <input id="short-${f.id}" type="number" value="${f.shortBudget || 0}" class="w-full px-3 py-2 rounded-xl border border-[#D4AF37]/60 bg-white text-sm font-semibold" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-[#6D0825] mb-1">✈️ Presupuesto Largo Plazo</label>
+              <input id="long-${f.id}" type="number" value="${f.longBudget || 0}" class="w-full px-3 py-2 rounded-xl border border-[#D4AF37]/60 bg-white text-sm font-semibold" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-[#6D0825] mb-1">📍 ¿Qué días te queda mejor y dónde?</label>
+            <textarea id="note-${f.id}" rows="2" placeholder="Ej: Puedo los sábados después de las 3pm en el sur de Cali..." class="w-full px-3 py-2 rounded-xl border border-[#D4AF37]/60 bg-white text-xs sm:text-sm">${f.availabilityNote || ''}</textarea>
+          </div>
+
+          <div>
+            <div class="text-xs font-bold text-[#6D0825] mb-1.5">✨ Preferencias de plan</div>
+            <div class="flex flex-wrap gap-1.5">
+              ${ALL_PREFS.map(pref => {
+                const active = (f.prefs || []).includes(pref);
+                return `<button onclick="toggleFriendPref('${f.id}', '${pref}')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold border transition ${
+                  active ? 'bg-[#8B0D32] text-white border-[#D4AF37]' : 'bg-[#FDF0F3] text-[#6D0825] border-[#E899AE]'
+                }">${pref}</button>`;
+              }).join('')}
+            </div>
+          </div>
+
+          <div>
+            <div class="text-xs font-bold text-[#6D0825] mb-1.5">🚫 Días NO disponibles</div>
+            <div class="flex gap-2 mb-2">
+              <input id="unavail-input-${f.id}" type="date" class="flex-1 px-3 py-1.5 rounded-xl border border-[#D4AF37]/60 bg-white text-xs" />
+              <button onclick="addUnavailableDate('${f.id}')" class="btn-crimson px-3 py-1.5 rounded-xl text-xs font-bold">Bloquear</button>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${(f.unavailableDates || []).map(d => `
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs bg-rose-100 text-rose-900 border border-rose-300">
+                  ${d}
+                  <button onclick="removeUnavailableDate('${f.id}', '${d}')" class="font-bold hover:text-red-600">×</button>
+                </span>
+              `).join('') || '<span class="text-xs text-[#4A071C]/50">Sin fechas bloqueadas</span>'}
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function saveFriendProfile(friendId) {
+      const f = state.friends.find(x => x.id === friendId);
+      if (!f) return;
+      f.gmail = document.getElementById('gmail-' + friendId).value.trim();
+      const emojiEl = document.getElementById('emoji-' + friendId);
+      if (emojiEl && emojiEl.value.trim()) f.emoji = emojiEl.value.trim();
+      f.shortBudget = Number(document.getElementById('short-' + friendId).value) || 0;
+      f.longBudget = Number(document.getElementById('long-' + friendId).value) || 0;
+      f.availabilityNote = document.getElementById('note-' + friendId).value.trim();
+      saveState();
+      updateActiveUserBadge();
+      renderProfiles();
+      renderDashboard();
+      renderCalendar();
+      renderReminderPanel();
+      showToast(`💾 Perfil de ${f.name} guardado`);
+    }
+    function renderSpontaneousBoard() {
+      const wrap = document.getElementById('spontaneousList');
+      if (!wrap) return;
+      const list = state.spontaneous || [];
+      if (!list.length) {
+        wrap.innerHTML = '<p class="text-xs text-[#4A071C]/60 italic">Aún no hay ideas espontáneas. ¡Sé la primera en proponer un parche!</p>';
+        return;
+      }
+      wrap.innerHTML = list.map(item => {
+        const author = state.friends.find(f => f.id === item.authorId) || { name: 'Invitada', emoji: '💬', color: '#6A2C8A' };
+        return `
+          <div class="rounded-2xl border border-[#D4AF37]/40 bg-[#FFF9F5] p-3 flex items-start justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold text-white" style="background:${author.color}">${author.emoji} ${author.name}</span>
+                ${item.date ? `<span class="text-[11px] font-semibold text-[#8B0D32]">📅 ${item.date}</span>` : ''}
+                <span class="text-[10px] text-[#4A071C]/50">${item.createdAt || ''}</span>
+              </div>
+              <p class="text-xs sm:text-sm text-[#2B2633]">${item.text}</p>
+            </div>
+            <button onclick="deleteSpontaneousComment('${item.id}')" title="Borrar" class="text-xs text-[#4A071C]/40 hover:text-red-600 px-1.5 py-0.5">✕</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addSpontaneousComment(e) {
+      e.preventDefault();
+      const textEl = document.getElementById('spontText');
+      const dateEl = document.getElementById('spontDate');
+      const text = textEl.value.trim();
+      if (!text) return;
+      state.spontaneous = state.spontaneous || [];
+      state.spontaneous.unshift({
+        id: 'sp_' + Date.now(),
+        authorId: state.activeUserId || 'day',
+        text,
+        date: dateEl.value || '',
+        createdAt: new Date().toLocaleDateString('es-CO')
+      });
+      textEl.value = '';
+      dateEl.value = '';
+      saveState();
+      renderSpontaneousBoard();
+      showToast('💬 Idea publicada en el muro');
+    }
+
+    function deleteSpontaneousComment(id) {
+      state.spontaneous = (state.spontaneous || []).filter(x => x.id !== id);
+      saveState();
+      renderSpontaneousBoard();
+    }
+
+    function toggleFriendPref(friendId, pref) {
+      const f = state.friends.find(x => x.id === friendId);
+      if (!f) return;
+      f.prefs = f.prefs || [];
+      if (f.prefs.includes(pref)) {
+        f.prefs = f.prefs.filter(p => p !== pref);
+      } else {
+        f.prefs.push(pref);
+      }
+      saveState();
+      renderProfiles();
+    }
+
+    function addUnavailableDate(friendId) {
+      const input = document.getElementById('unavail-input-' + friendId);
+      if (!input || !input.value) return;
+      const f = state.friends.find(x => x.id === friendId);
+      if (!f) return;
+      f.unavailableDates = f.unavailableDates || [];
+      if (!f.unavailableDates.includes(input.value)) {
+        f.unavailableDates.push(input.value);
+        f.unavailableDates.sort();
+      }
+      input.value = '';
+      saveState();
+      renderProfiles();
+      renderCalendar();
+      renderDashboard();
+      showToast(`📅 Fecha bloqueada para ${f.name}`);
+    }
+
+    function removeUnavailableDate(friendId, dateStr) {
+      const f = state.friends.find(x => x.id === friendId);
+      if (!f) return;
+      f.unavailableDates = (f.unavailableDates || []).filter(d => d !== dateStr);
+      saveState();
+      renderProfiles();
+      renderCalendar();
+      renderDashboard();
+    }
+
+    function renderExcelTable() {
+      const body = document.getElementById('excelTableBody');
+      if (!body) return;
+      const typeFilter = document.getElementById('filterBudgetType')?.value || 'ALL';
+      const catFilter = document.getElementById('filterCategory')?.value || 'ALL';
+
+      const filtered = state.plans.filter(p => {
+        if (typeFilter !== 'ALL' && p.budgetType !== typeFilter) return false;
+        if (catFilter !== 'ALL' && p.category !== catFilter) return false;
+        return true;
+      });
+
+      if (!filtered.length) {
+        body.innerHTML = '<tr><td colspan="10" class="p-6 text-center text-[#4A071C]/60 italic">No hay planes con estos filtros.</td></tr>';
+        return;
+      }
+
+      body.innerHTML = filtered.map(p => {
+        const s = p.shares || {};
+        const sumShares = (Number(s.day) || 0) + (Number(s.ginnita24) || 0) + (Number(s.lala) || 0) + (Number(s.kk) || 0);
+        const diff = (Number(p.total) || 0) - sumShares;
+        const balanced = Math.abs(diff) < 1;
+
+        return `
+          <tr>
+            <td class="p-2.5 min-w-[200px]">
+              <div class="font-bold text-[#6D0825] flex items-center gap-1.5 flex-wrap">
+                ${p.title}
+                ${p.isExample ? '<span class="px-1 py-0.5 text-[9px] font-bold rounded bg-amber-100 text-amber-800 border border-amber-300">EJEMPLO</span>' : ''}
+              </div>
+              <div class="text-[11px] text-[#4A071C]/70">📅 ${p.date} · ${p.category}</div>
+              ${p.link ? `<a href="${p.link}" target="_blank" rel="noopener" class="text-[11px] text-[#8B0D32] underline">Ver enlace ↗</a>` : ''}
+            </td>
+            <td class="p-2">
+              <select onchange="updatePlanBudgetType('${p.id}', this.value)" class="px-2 py-1 rounded-lg border border-[#D4AF37]/50 bg-white text-xs font-semibold">
+                <option value="Corto Plazo" ${p.budgetType === 'Corto Plazo' ? 'selected' : ''}>⚡ Corto</option>
+                <option value="Largo Plazo" ${p.budgetType === 'Largo Plazo' ? 'selected' : ''}>✈️ Largo</option>
+              </select>
+            </td>
+            <td class="p-2">
+              <input type="number" value="${p.total}" onchange="updatePlanTotal('${p.id}', this.value)" class="w-24 px-2 py-1 rounded-lg border border-[#D4AF37]/50 bg-white text-xs font-bold text-[#6D0825]" />
+            </td>
+            ${['day', 'ginnita24', 'lala', 'kk'].map(fid => `
+              <td class="p-2 text-center">
+                <input type="number" value="${s[fid] || 0}" onchange="updatePlanShare('${p.id}', '${fid}', this.value)" class="w-20 px-1.5 py-1 rounded-lg border border-[#E899AE] bg-white text-xs text-center" />
+              </td>
+            `).join('')}
+            <td class="p-2 text-center">
+              <span class="px-2 py-1 rounded-full text-[11px] font-bold ${balanced ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+                ${balanced ? '✓ Cuadrado' : (diff > 0 ? 'Falta ' + fmtCOP(diff) : 'Sobra ' + fmtCOP(Math.abs(diff)))}
+              </span>
+            </td>
+            <td class="p-2">
+              <select onchange="updatePlanStatus('${p.id}', this.value)" class="px-2 py-1 rounded-lg border border-[#D4AF37]/50 bg-white text-xs">
+                ${['Propuesto', 'Confirmando', 'Ahorrando', 'Confirmado', 'Hecho'].map(st => `<option value="${st}" ${p.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+              </select>
+            </td>
+            <td class="p-2 text-center whitespace-nowrap">
+              <button onclick="splitPlanEqually('${p.id}')" title="Dividir en 4 partes iguales" class="px-1.5 py-1 rounded-lg bg-[#FFF0F5] hover:bg-[#F7C7D4] text-xs">⚖️</button>
+              <button onclick="openEditPlanModal('${p.id}')" title="Editar" class="px-1.5 py-1 rounded-lg bg-[#FFF0F5] hover:bg-[#F7C7D4] text-xs">✏️</button>
+              <button onclick="openReminderForPlan('${p.id}')" title="Recordatorio" class="px-1.5 py-1 rounded-lg bg-[#FFF0F5] hover:bg-[#F7C7D4] text-xs">💌</button>
+              <button onclick="deletePlan('${p.id}')" title="Eliminar" class="px-1.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-xs">🗑️</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function updatePlanTotal(id, val) {
+      const p = state.plans.find(x => x.id === id);
+      if (!p) return;
+      p.total = Number(val) || 0;
+      saveState();
+      renderExcelTable();
+      renderDashboard();
+    }
+
+    function updatePlanShare(id, friendId, val) {
+      const p = state.plans.find(x => x.id === id);
+      if (!p) return;
+      p.shares = p.shares || {};
+      p.shares[friendId] = Number(val) || 0;
+      saveState();
+      renderExcelTable();
+    }
+
+    function updatePlanStatus(id, val) {
+      const p = state.plans.find(x => x.id === id);
+      if (!p) return;
+      p.status = val;
+      saveState();
+      renderExcelTable();
+    }
+
+    function updatePlanBudgetType(id, val) {
+      const p = state.plans.find(x => x.id === id);
+      if (!p) return;
+      p.budgetType = val;
+      saveState();
+      renderExcelTable();
+      renderDashboard();
+    }
+
+    function splitPlanEqually(id) {
+      const p = state.plans.find(x => x.id === id);
+      if (!p) return;
+      const share = Math.round((Number(p.total) || 0) / 4);
+      p.shares = { day: share, ginnita24: share, lala: share, kk: share };
+      saveState();
+      renderExcelTable();
+      showToast('⚖️ Presupuesto dividido en 4 partes iguales');
+    }
+
+    function deletePlan(id) {
+      state.plans = state.plans.filter(x => x.id !== id);
+      saveState();
+      renderAll();
+      showToast('🗑️ Plan eliminado');
+    }
+
+    function openNewPlanModal() {
+      document.getElementById('planModalTitle').textContent = 'Nuevo Plan';
+      document.getElementById('mId').value = '';
+      document.getElementById('mTitle').value = '';
+      document.getElementById('mDate').value = new Date().toISOString().split('T')[0];
+      document.getElementById('mBudgetType').value = 'Corto Plazo';
+      document.getElementById('mCategory').value = 'Asado / Comida';
+      document.getElementById('mTotal').value = '';
+      document.getElementById('mLink').value = '';
+      document.getElementById('mNotes').value = '';
+      document.getElementById('planModal').classList.remove('hidden');
+    }
+
+    function openEditPlanModal(id) {
+      const p = state.plans.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('planModalTitle').textContent = 'Editar Plan';
+      document.getElementById('mId').value = p.id;
+      document.getElementById('mTitle').value = p.title;
+      document.getElementById('mDate').value = p.date;
+      document.getElementById('mBudgetType').value = p.budgetType || 'Corto Plazo';
+      document.getElementById('mCategory').value = p.category || 'Asado / Comida';
+      document.getElementById('mTotal').value = p.total;
+      document.getElementById('mLink').value = p.link || '';
+      document.getElementById('mNotes').value = p.notes || '';
+      document.getElementById('planModal').classList.remove('hidden');
+    }
+
+    function closePlanModal() {
+      document.getElementById('planModal').classList.add('hidden');
+    }
+
+    function savePlanFromModal(e) {
+      e.preventDefault();
+      const id = document.getElementById('mId').value;
+      const total = Number(document.getElementById('mTotal').value) || 0;
+      const share = Math.round(total / 4);
+      const payload = {
+        title: document.getElementById('mTitle').value.trim(),
+        date: document.getElementById('mDate').value,
+        budgetType: document.getElementById('mBudgetType').value,
+        category: document.getElementById('mCategory').value,
+        total,
+        link: document.getElementById('mLink').value.trim(),
+        notes: document.getElementById('mNotes').value.trim(),
+        isExample: false
+      };
+
+      if (id) {
+        const idx = state.plans.findIndex(x => x.id === id);
+        if (idx >= 0) {
+          state.plans[idx] = { ...state.plans[idx], ...payload };
+        }
+        showToast('✅ Plan actualizado');
+      } else {
+        state.plans.unshift({
+          id: 'p_' + Date.now(),
+          ...payload,
+          shares: { day: share, ginnita24: share, lala: share, kk: share },
+          votes: { day: 'Sí', ginnita24: 'Pendiente', lala: 'Pendiente', kk: 'Pendiente' },
+          status: 'Propuesto'
+        });
+        showToast('✨ Nuevo plan creado');
+      }
+      saveState();
+      closePlanModal();
+      renderAll();
+    }
+
+    function handleQuickExplorerAdd(e) {
+      e.preventDefault();
+      const total = Number(document.getElementById('qTotal').value) || 0;
+      const share = Math.round(total / 4);
+      state.plans.unshift({
+        id: 'p_' + Date.now(),
+        title: document.getElementById('qTitle').value.trim(),
+        date: document.getElementById('qDate').value,
+        category: 'Viaje / Glamping',
+        budgetType: total >= 600000 ? 'Largo Plazo' : 'Corto Plazo',
+        total,
+        shares: { day: share, ginnita24: share, lala: share, kk: share },
+        votes: { day: 'Sí', ginnita24: 'Pendiente', lala: 'Pendiente', kk: 'Pendiente' },
+        status: 'Propuesto',
+        isExample: false,
+        link: document.getElementById('qLink').value.trim(),
+        notes: 'Agregado desde el Explorador Cali & Viajes.'
+      });
+      e.target.reset();
+      saveState();
+      renderAll();
+      showToast('🛍️ Enlace agregado a la Tabla Excel');
+    }
+
+    function renderCalendar() {
+      const label = document.getElementById('calendarMonthLabel');
+      const grid = document.getElementById('calendarGrid');
+      const notesWrap = document.getElementById('availabilityNotesSummary');
+      if (!label || !grid) return;
+
+      const year = state.calYear;
+      const month = state.calMonth;
+      label.textContent = `${MONTHS_ES[month]} ${year}`;
+
+      const firstDay = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      let html = '';
+
+      for (let i = 0; i < firstDay; i++) {
+        html += '<div class="min-h-[60px] rounded-xl bg-white/30"></div>';
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const ds = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const blockedBy = state.friends.filter(f => (f.unavailableDates || []).includes(ds));
+        const dayPlans = state.plans.filter(p => p.date === ds);
+        const allFree = blockedBy.length === 0;
+
+        html += `
+          <button onclick="openDayModal('${ds}')" class="min-h-[64px] p-1.5 rounded-xl border text-left flex flex-col justify-between transition hover:shadow-md ${
+            allFree ? 'bg-emerald-50 border-emerald-300' : 'bg-rose-50 border-rose-200'
+          }">
+            <div class="flex items-center justify-between w-full">
+              <span class="text-xs font-bold ${allFree ? 'text-emerald-900' : 'text-rose-900'}">${d}</span>
+              ${dayPlans.length ? `<span class="text-[10px]">✨</span>` : ''}
+            </div>
+            <div class="flex flex-wrap gap-0.5 mt-1">
+              ${blockedBy.map(f => `<span title="${f.name} ocupada" class="w-2.5 h-2.5 rounded-full" style="background:${f.color}"></span>`).join('')}
+            </div>
+          </button>
+        `;
+      }
+      grid.innerHTML = html;
+
+      if (notesWrap) {
+        notesWrap.innerHTML = state.friends.map(f => `
+          <div class="rounded-2xl border border-[#D4AF37]/50 bg-[#FFF9F5] p-3">
+            <div class="font-bold text-xs text-[#6D0825] mb-1">${f.emoji} ${f.name}</div>
+            <p class="text-xs text-[#4A071C]/80">${f.availabilityNote || 'Sin nota registrada.'}</p>
+          </div>
+        `).join('');
+      }
+    }
+
+    function changeCalendarMonth(delta) {
+      state.calMonth += delta;
+      if (state.calMonth > 11) {
+        state.calMonth = 0;
+        state.calYear++;
+      } else if (state.calMonth < 0) {
+        state.calMonth = 11;
+        state.calYear--;
+      }
+      saveState();
+      renderCalendar();
+      renderDashboard();
+    }
+
+    function openDayModal(dateStr) {
+      document.getElementById('dayModalTitle').textContent = `📅 ${dateStr}`;
+      const blockedBy = state.friends.filter(f => (f.unavailableDates || []).includes(dateStr));
+      const dayPlans = state.plans.filter(p => p.date === dateStr);
+      const body = document.getElementById('dayModalBody');
+
+      body.innerHTML = `
+        <div>
+          <div class="font-bold text-[#6A2C8A] mb-1">Disponibilidad:</div>
+          ${blockedBy.length === 0
+            ? '<p class="text-emerald-700 font-semibold">✅ ¡Las 4 están libres este día!</p>'
+            : `<p class="text-rose-700">No pueden: ${blockedBy.map(f => `${f.emoji} ${f.name}`).join(', ')}</p>`}
+        </div>
+        <div>
+          <div class="font-bold text-[#6A2C8A] mb-1">Planes agendados:</div>
+          ${dayPlans.length === 0
+            ? '<p class="text-[#2B2633]/65 italic">No hay planes este día.</p>'
+            : dayPlans.map(p => `<div class="p-2 rounded-xl bg-[#FFF0F5] border border-[#E899AE] mb-1.5"><strong>${p.title}</strong> — ${fmtCOP(p.total)}</div>`).join('')}
+        </div>
+      `;
+      document.getElementById('dayModal').classList.remove('hidden');
+    }
+
+    function closeDayModal() {
+      document.getElementById('dayModal').classList.add('hidden');
+    }
+
+    function openReminderForPlan(planId) {
+      switchTab('reminders');
+      const sel = document.getElementById('reminderPlanSelect');
+      if (sel) sel.value = planId;
+      renderReminderPanel();
+    }
+
+    function renderReminderPanel() {
+      const sel = document.getElementById('reminderPlanSelect');
+      const content = document.getElementById('reminderContent');
+      if (!sel || !content) return;
+
+      if (!state.plans.length) {
+        sel.innerHTML = '';
+        content.innerHTML = '<p class="text-sm text-[#4A071C]/70">Crea un plan primero para generar recordatorios.</p>';
+        return;
+      }
+
+      const currentVal = sel.value;
+      sel.innerHTML = state.plans.map(p => `<option value="${p.id}">${p.title} (${p.date})</option>`).join('');
+      if (currentVal && state.plans.some(p => p.id === currentVal)) {
+        sel.value = currentVal;
+      }
+
+      const plan = state.plans.find(p => p.id === sel.value) || state.plans[0];
+      const votes = plan.votes || {};
+      const confirmed = state.friends.filter(f => votes[f.id] === 'Sí');
+      const emails = state.friends.map(f => f.gmail).filter(Boolean).join(',');
+      const dateCompact = (plan.date || '2026-12-28').replace(/-/g, '');
+      const detailsText = `${plan.notes || ''}\nTotal: ${fmtCOP(plan.total)}\nOrganizado en LAS CHUPONAS PRO MAX PLAN HUB`;
+      const gcalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(plan.title)}&dates=${dateCompact}/${dateCompact}&details=${encodeURIComponent(detailsText)}&add=${encodeURIComponent(emails)}`;
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(emails)}&su=${encodeURIComponent('Recordatorio de plan: ' + plan.title)}&body=${encodeURIComponent(detailsText)}`;
+
+      content.innerHTML = `
+        <div class="space-y-4">
+          <div class="rounded-2xl border border-[#D4AF37]/60 bg-[#FFF9F5] p-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h4 class="font-serif-glam text-xl font-bold text-[#6D0825]">${plan.title}</h4>
+              <p class="text-xs text-[#4A071C]/75">📅 ${plan.date} · ${plan.budgetType} · Total: <strong>${fmtCOP(plan.total)}</strong></p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <a href="${gcalUrl}" target="_blank" rel="noopener" class="btn-gold px-3.5 py-2 rounded-xl text-xs font-bold">📅 Google Calendar</a>
+              <a href="${gmailUrl}" target="_blank" rel="noopener" class="btn-crimson px-3.5 py-2 rounded-xl text-xs font-bold">✉️ Enviar por Gmail</a>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-gradient-to-r from-[#5B1678] to-[#E6528A] text-white p-3 flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold">🎀 Listón de confirmadas (${confirmed.length}/4):</span>
+            <div class="flex flex-wrap gap-1.5">
+              ${confirmed.length
+                ? confirmed.map(f => `<span class="px-2.5 py-0.5 rounded-full bg-white/20 text-xs font-bold">${f.emoji} ${f.name}</span>`).join('')
+                : '<span class="text-xs opacity-80">Nadie ha confirmado aún</span>'}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            ${state.friends.map(f => {
+              const isMe = state.activeUserId === f.id;
+              const locked = Boolean(state.activeUserId) && !isMe;
+              return `
+              <div class="rounded-2xl border ${isMe ? 'border-[#6A2C8A] ring-2 ring-[#E6528A]/30' : 'border-[#D4AF37]/50'} bg-white p-3 space-y-2 ${locked ? 'opacity-75' : ''}">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-sm text-[#6D0825]">${f.emoji} ${f.name}</span>
+                  <span class="text-xs font-semibold text-[#8B0D32]">${fmtCOP((plan.shares && plan.shares[f.id]) || 0)}</span>
+                </div>
+                <div class="text-[11px] text-[#4A071C]/65 truncate">${f.gmail || 'Sin Gmail registrado'}</div>
+                <div class="flex gap-1">
+                  ${['Sí', 'Pendiente', 'No'].map(v => `
+                    <button ${locked ? 'disabled' : ''} onclick="updateVote('${plan.id}', '${f.id}', '${v}')" class="flex-1 py-1 rounded-lg text-[11px] font-bold border ${
+                      votes[f.id] === v ? 'bg-[#6A2C8A] text-white border-[#E2B94F]' : 'bg-[#FFF0F5] text-[#6D0825] border-[#E899AE]'
+                    } ${locked ? 'cursor-not-allowed opacity-60' : ''}">${v}</button>
+                  `).join('')}
+                </div>
+                ${locked ? `<div class="text-[10px] text-[#4A071C]/55 text-center">🔒 Solo ${f.name} puede cambiar su voto</div>` : ''}
+              </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function updateVote(planId, friendId, voteVal) {
+      if (!state.activeUserId) {
+        showToast('👤 Identifícate primero arriba para votar');
+        openUserModal();
+        return;
+      }
+      if (state.activeUserId !== friendId) {
+        const target = state.friends.find(x => x.id === friendId);
+        showToast(`🔒 No puedes votar por ${target ? target.name : 'otra persona'}`);
+        return;
+      }
+      const p = state.plans.find(x => x.id === planId);
+      if (!p) return;
+      p.votes = p.votes || {};
+      p.votes[friendId] = voteVal;
+      saveState();
+      renderReminderPanel();
+      showToast(`✅ Voto actualizado a "${voteVal}"`);
+    }
+
+    function renderSavedExplorerLinks() {
+      const wrap = document.getElementById('savedExplorerLinksGrid');
+      if (!wrap) return;
+      const list = state.savedLinks || [];
+      if (!list.length) {
+        wrap.innerHTML = '<p class="text-xs text-[#4A071C]/60 italic sm:col-span-2 lg:col-span-3">Aún no has guardado enlaces propios. Agrega arriba cualquier página importante.</p>';
+        return;
+      }
+      wrap.innerHTML = list.map(item => `
+        <div class="p-3.5 rounded-2xl border-2 border-[#D4AF37]/50 bg-[#FFFDF8] flex items-start justify-between gap-2">
+          <a href="${item.url}" target="_blank" rel="noopener" class="min-w-0 flex-1 hover:underline">
+            <div class="font-bold text-sm text-[#6D0825] truncate">🔗 ${item.name}</div>
+            <div class="text-xs text-[#4A071C]/75 mt-0.5">${item.desc}</div>
+          </a>
+          <button onclick="deleteSavedExplorerLink('${item.id}')" title="Eliminar enlace" class="text-xs text-[#4A071C]/40 hover:text-red-600 px-1.5">✕</button>
+        </div>
+      `).join('');
+    }
+
+    function addSavedExplorerLink(e) {
+      e.preventDefault();
+      const nameEl = document.getElementById('savedLinkName');
+      const descEl = document.getElementById('savedLinkDesc');
+      const urlEl = document.getElementById('savedLinkUrl');
+      state.savedLinks = state.savedLinks || [];
+      state.savedLinks.unshift({
+        id: 'lnk_' + Date.now(),
+        name: nameEl.value.trim(),
+        desc: descEl.value.trim(),
+        url: urlEl.value.trim()
+      });
+      nameEl.value = '';
+      descEl.value = '';
+      urlEl.value = '';
+      saveState();
+      renderSavedExplorerLinks();
+      showToast('📌 Enlace guardado en el Explorador');
+    }
+
+    function deleteSavedExplorerLink(id) {
+      state.savedLinks = (state.savedLinks || []).filter(x => x.id !== id);
+      saveState();
+      renderSavedExplorerLinks();
+    }
+
+    function resetDemoData() {
+      state = getDefaultState();
+      saveState();
+      renderAll();
+      showToast('↺ Datos de ejemplo restaurados');
+    }
+
+    function applyHeroPhoto() {
+      const img = document.getElementById('heroGroupPhoto');
+      const placeholder = document.getElementById('heroPhotoPlaceholder');
+      if (!img || !placeholder) return;
+      if (state.heroPhoto) {
+        img.src = state.heroPhoto;
+        img.classList.remove('hidden');
+        placeholder.classList.add('hidden');
+        if (state.heroPhotoGrayscale) {
+          img.classList.add('grayscale', 'contrast-110');
+        } else {
+          img.classList.remove('grayscale', 'contrast-110');
+        }
+      } else {
+        img.classList.add('hidden');
+        placeholder.classList.remove('hidden');
+      }
+    }
+
+    function uploadGroupPhoto(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        state.heroPhoto = ev.target.result;
+        saveState();
+        applyHeroPhoto();
+        showToast('📷 Foto oficial actualizada');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function togglePhotoFilter() {
+      state.heroPhotoGrayscale = !state.heroPhotoGrayscale;
+      saveState();
+      applyHeroPhoto();
+    }
+
+    let vibeAudioCtx = null;
+    let vibeInterval = null;
+    let isVibePlaying = false;
+
+    function toggleVibeMusic() {
+      const btn = document.getElementById('musicPlayBtn');
+      const status = document.getElementById('musicStatus');
+      if (isVibePlaying) {
+        clearInterval(vibeInterval);
+        if (vibeAudioCtx) vibeAudioCtx.close().catch(() => {});
+        vibeAudioCtx = null;
+        isVibePlaying = false;
+        if (btn) btn.textContent = '▶️';
+        if (status) status.textContent = 'Pausado · reproduce o elige tu estilo';
+        return;
+      }
+      try {
+        vibeAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const notes = [261.63, 329.63, 392.00, 493.88, 293.66, 349.23, 440.00, 523.25];
+        let step = 0;
+        const playNote = () => {
+          if (!vibeAudioCtx) return;
+          const osc = vibeAudioCtx.createOscillator();
+          const gain = vibeAudioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = notes[step % notes.length];
+          gain.gain.setValueAtTime(0.03, vibeAudioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, vibeAudioCtx.currentTime + 1.4);
+          osc.connect(gain);
+          gain.connect(vibeAudioCtx.destination);
+          osc.start();
+          osc.stop(vibeAudioCtx.currentTime + 1.45);
+          step++;
+        };
+        playNote();
+        vibeInterval = setInterval(playNote, 900);
+        isVibePlaying = true;
+        if (btn) btn.textContent = '⏸️';
+        if (status) status.textContent = 'Sonando ambiente chill ✨';
+      } catch (e) {
+        showToast('No se pudo iniciar el audio');
+      }
+    }
+
+    function openUserModal() {
+      const sel = document.getElementById('loginUserSelect');
+      if (sel && state.activeUserId) sel.value = state.activeUserId;
+      document.getElementById('loginPinInput').value = '';
+      document.getElementById('userModal').classList.remove('hidden');
+    }
+
+    function closeUserModal() {
+      document.getElementById('userModal').classList.add('hidden');
+    }
+
+    function confirmUserIdentity() {
+      const uid = document.getElementById('loginUserSelect').value;
+      const pin = document.getElementById('loginPinInput').value.trim();
+      const f = state.friends.find(x => x.id === uid);
+      if (!f) return;
+      if (f.pin && pin && f.pin !== pin) {
+        showToast('🔒 PIN incorrecto para ' + f.name);
+        return;
+      }
+      if (!f.pin && pin) {
+        f.pin = pin;
+      }
+      state.activeUserId = uid;
+      saveState();
+      updateActiveUserBadge();
+      closeUserModal();
+      showToast(`✨ ¡Hola, ${f.emoji} ${f.name}!`);
+    }
+
+    function updateActiveUserBadge() {
+      const btn = document.getElementById('activeUserBtn');
+      if (!btn) return;
+      const f = state.friends.find(x => x.id === state.activeUserId);
+      btn.innerHTML = f ? `${f.emoji} ${f.name}` : '👤 Identificarme';
+    }
+
+    function renderAll() {
+      applyHeroPhoto();
+      updateActiveUserBadge();
+      renderDashboard();
+      renderProfiles();
+      renderExcelTable();
+      renderCalendar();
+      renderSavedExplorerLinks();
+      renderReminderPanel();
+    }
+
+    // Expose handlers to inline HTML onclick attributes
+    Object.assign(window, {
+      switchTab, openNewPlanModal, openEditPlanModal, closePlanModal, savePlanFromModal,
+      handleQuickExplorerAdd, toggleFriendPref, addUnavailableDate, removeUnavailableDate,
+      saveFriendProfile, renderExcelTable, updatePlanTotal, updatePlanShare, updatePlanStatus,
+      updatePlanBudgetType, splitPlanEqually, deletePlan, changeCalendarMonth, openDayModal,
+      closeDayModal, openReminderForPlan, renderReminderPanel, updateVote, resetDemoData,
+      selectMood, addMoodRecToExcel, uploadGroupPhoto, togglePhotoFilter, toggleVibeMusic,
+      openUserModal, closeUserModal, confirmUserIdentity, addSpontaneousComment, deleteSpontaneousComment,
+      addSavedExplorerLink, deleteSavedExplorerLink
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+      initCloudSync();
+    });
+  </script>
+</body>
+</html>
